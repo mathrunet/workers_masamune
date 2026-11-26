@@ -1,0 +1,73 @@
+# cloudflare_masamune: Cloudflare Workers server crates for the Masamune framework.
+[workspace]
+members = ["packages/*"]
+exclude = ["examples/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/mathrunet/cloudflare_masamune"
+homepage = "https://github.com/mathrunet/cloudflare_masamune"
+authors = ["mathru (https://mathru.net)"]
+
+[workspace.dependencies]
+masamune-cloudflare-model = { path = "packages/masamune-cloudflare-model", version = "0.1.0" }
+masamune-cloudflare-auth = { path = "packages/masamune-cloudflare-auth", version = "0.1.0" }
+masamune-cloudflare-functions = { path = "packages/masamune-cloudflare-functions", version = "0.1.0" }
+masamune-cloudflare-auth-firebase = { path = "packages/masamune-cloudflare-auth-firebase", version = "0.1.0" }
+masamune-cloudflare-storage = { path = "packages/masamune-cloudflare-storage", version = "0.1.0" }
+masamune-cloudflare-storage-r2 = { path = "packages/masamune-cloudflare-storage-r2", version = "0.1.0" }
+masamune-cloudflare-storage-firebase = { path = "packages/masamune-cloudflare-storage-firebase", version = "0.1.0" }
+masamune-cloudflare-mail = { path = "packages/masamune-cloudflare-mail", version = "0.1.0" }
+masamune-cloudflare-mail-routing = { path = "packages/masamune-cloudflare-mail-routing", version = "0.1.0" }
+masamune-cloudflare-short-link = { path = "packages/masamune-cloudflare-short-link", version = "0.1.0" }
+masamune-cloudflare-turso = { path = "packages/masamune-cloudflare-turso", version = "0.1.0" }
+masamune-cloudflare-tidb = { path = "packages/masamune-cloudflare-tidb", version = "0.1.0" }
+masamune-cloudflare-firestore = { path = "packages/masamune-cloudflare-firestore", version = "0.1.0" }
+masamune-cloudflare-notification = { path = "packages/masamune-cloudflare-notification", version = "0.1.0" }
+masamune-cloudflare-purchase = { path = "packages/masamune-cloudflare-purchase", version = "0.1.0" }
+masamune-cloudflare-purchase-stripe = { path = "packages/masamune-cloudflare-purchase-stripe", version = "0.1.0" }
+masamune-cloudflare-mail-sendgrid = { path = "packages/masamune-cloudflare-mail-sendgrid", version = "0.1.0" }
+masamune-cloudflare-geocoding = { path = "packages/masamune-cloudflare-geocoding", version = "0.1.0" }
+masamune-cloudflare-geocoding-google = { path = "packages/masamune-cloudflare-geocoding-google", version = "0.1.0" }
+masamune-cloudflare-media = { path = "packages/masamune-cloudflare-media", version = "0.1.0" }
+masamune-cloudflare-token-android = { path = "packages/masamune-cloudflare-token-android", version = "0.1.0" }
+masamune-cloudflare-token-google = { path = "packages/masamune-cloudflare-token-google", version = "0.1.0" }
+masamune-cloudflare-kv = { path = "packages/masamune-cloudflare-kv", version = "0.1.0" }
+masamune-cloudflare-d1 = { path = "packages/masamune-cloudflare-d1", version = "0.1.0" }
+masamune-cloudflare-do = { path = "packages/masamune-cloudflare-do", version = "0.1.0" }
+masamune-cloudflare-cli = { path = "packages/masamune-cloudflare-cli", version = "0.1.0" }
+
+worker = { version = "0.9.0", default-features = false, features = ["http", "d1", "queue"] }
+worker-sys = { version = "0.9.0", features = ["d1", "queue"] }
+worker-macros = { version = "0.9.0", features = ["queue"] }
+wasm-bindgen = "0.2.130"
+wasm-bindgen-futures = "0.4.80"
+js-sys = "0.3.107"
+web-sys = { version = "0.3.107", features = ["Crypto", "SubtleCrypto", "CryptoKey", "WorkerGlobalScope"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+async-trait = "0.1"
+thiserror = "2"
+http = "1.3"
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+subtle = "2.6"
+url = "2"
+uuid = { version = "1", features = ["v4", "js"] }
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock", "std"] }
+log = "0.4"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread"] }
+
+# Every workers-rs crate comes from the mathrunet/workers-rs fork main (checked by
+# `scripts/workers-rs-fork.sh check`). Keep the source string identical on every line.
+[patch.crates-io]
+worker = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }
+worker-macros = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }
+worker-sys = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }
+worker-codegen = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }

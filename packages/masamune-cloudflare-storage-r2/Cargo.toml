@@ -1,0 +1,21 @@
+[package]
+name = "masamune-cloudflare-storage-r2"
+description = "Cloudflare R2Bucket StorageAdapter implementation for Masamune Cloudflare Workers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+include = ["Cargo.toml", "README.md", "src/**"]
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+masamune-cloudflare-storage.workspace = true
+async-trait.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+worker.workspace = true
