@@ -1,7 +1,9 @@
 /target
 /.tmp
 /examples/*/build
+/examples/*/*/build
 /examples/*/.wrangler
+/examples/*/*/.wrangler
 /examples/*/target
 .DS_Store
 .dev.vars

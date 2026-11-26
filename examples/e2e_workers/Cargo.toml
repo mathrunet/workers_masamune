@@ -1,0 +1,15 @@
+[workspace]
+members = ["edge", "region"]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[patch.crates-io]
+worker = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }
+worker-macros = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }
+worker-sys = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }
+worker-codegen = { git = "https://github.com/mathrunet/workers-rs", branch = "main" }

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "masamune-rust-test-edge",
+  "main": "build/index.js",
+  "compatibility_date": "2026-03-01",
+  "vars": {
+    "WORKER_ROLE": "edge",
+    "STORAGE_DOWNLOAD_URL_SECRET": "e2e-test-secret"
+  },
+  "build": {
+    "command": "CARGO_TARGET_DIR=target worker-build --release"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TEST_DO",
+        "class_name": "E2eSqliteDo"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["E2eSqliteDo"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "masamune-rust-test-region",
+  "account_id": "ba589f289c8edde20293657f2ae79b9f",
+  "main": "build/index.js",
+  "compatibility_date": "2026-04-01",
+  "placement": { "mode": "smart" },
+  "vars": {
+    "MASAMUNE_INTERNAL_SECRET": "masamune-rust-e2e-internal-secret"
+  }
+}

@@ -1,0 +1,24 @@
+[package]
+name = "masamune-rust-test-edge"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = { version = "0.9.0", default-features = false, features = ["http", "d1", "queue"] }
+masamune-cloudflare-model = { path = "../../../packages/masamune-cloudflare-model" }
+masamune-cloudflare-auth = { path = "../../../packages/masamune-cloudflare-auth" }
+masamune-cloudflare-functions = { path = "../../../packages/masamune-cloudflare-functions" }
+masamune-cloudflare-storage = { path = "../../../packages/masamune-cloudflare-storage" }
+masamune-cloudflare-storage-r2 = { path = "../../../packages/masamune-cloudflare-storage-r2" }
+masamune-cloudflare-kv = { path = "../../../packages/masamune-cloudflare-kv" }
+masamune-cloudflare-d1 = { path = "../../../packages/masamune-cloudflare-d1" }
+masamune-cloudflare-do = { path = "../../../packages/masamune-cloudflare-do" }
+masamune-cloudflare-short-link = { path = "../../../packages/masamune-cloudflare-short-link" }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+js-sys = "0.3.107"

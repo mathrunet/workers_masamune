@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "masamune-rust-test-edge",
+  "account_id": "ba589f289c8edde20293657f2ae79b9f",
+  "main": "build/index.js",
+  "compatibility_date": "2026-04-01",
+  "vars": {
+    "MASAMUNE_INTERNAL_SECRET": "masamune-rust-e2e-internal-secret"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "TEST_KV",
+      "id": "04ee70e33c8c4a30b3060b88db0df812"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "TEST_D1",
+      "database_name": "masamune-rust-test-d1",
+      "database_id": "e46ac863-df4d-4f63-ad11-9d490c3826c3"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TEST_DO",
+        "class_name": "RustTestDurableObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RustTestDurableObject"]
+    }
+  ],
+  "services": [
+    {
+      "binding": "REGION_WORKER",
+      "service": "masamune-rust-test-region"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "masamune-rust-test-region"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = { version = "0.9.0", default-features = false, features = ["http", "d1", "queue"] }
+masamune-cloudflare-auth = { path = "../../../packages/masamune-cloudflare-auth" }
+masamune-cloudflare-functions = { path = "../../../packages/masamune-cloudflare-functions" }
+async-trait = "0.1"
+serde_json = "1"
