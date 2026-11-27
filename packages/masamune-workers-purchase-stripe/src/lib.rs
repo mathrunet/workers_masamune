@@ -137,6 +137,7 @@ impl StripeAdapter for RuntimeStripeAdapter {
 /// Production Stripe REST v1 adapter using `HttpClient`.
 pub struct StripeHttpAdapter {
     secret_key: String,
+    api_version: Option<String>,
     http: Rc<dyn HttpClient>,
 }
 
@@ -144,23 +145,37 @@ impl StripeHttpAdapter {
     pub fn new(secret_key: impl Into<String>, http: Rc<dyn HttpClient>) -> Self {
         Self {
             secret_key: secret_key.into(),
+            api_version: None,
             http,
         }
     }
-}
 
-#[async_trait(?Send)]
-impl StripeAdapter for StripeHttpAdapter {
-    async fn post_form(&self, path: &str, params: &BTreeMap<String, String>) -> StripeResult<Value> {
+    pub fn with_api_version(mut self, api_version: impl Into<String>) -> Self {
+        self.api_version = Some(api_version.into());
+        self
+    }
+
+    pub async fn post_form_with_idempotency(
+        &self,
+        path: &str,
+        params: &BTreeMap<String, String>,
+        idempotency_key: Option<&str>,
+    ) -> StripeResult<Value> {
         let mut ser = url::form_urlencoded::Serializer::new(String::new());
         for (k, v) in params {
             ser.append_pair(k, v);
         }
         let body = ser.finish();
         let url = format!("{STRIPE_API_BASE_URL}/{}", path.trim_start_matches('/'));
-        let req = HttpRequest::post(url, body.into_bytes())
+        let mut req = HttpRequest::post(url, body.into_bytes())
             .with_header("Authorization", format!("Bearer {}", self.secret_key))
             .with_header("Content-Type", "application/x-www-form-urlencoded");
+        if let Some(ref ver) = self.api_version {
+            req = req.with_header("Stripe-Version", ver);
+        }
+        if let Some(idem) = idempotency_key {
+            req = req.with_header("Idempotency-Key", idem);
+        }
         let resp = self
             .http
             .send(req)
@@ -175,11 +190,21 @@ impl StripeAdapter for StripeHttpAdapter {
         resp.json()
             .map_err(|e| StripeError::Network(e.to_string()))
     }
+}
+
+#[async_trait(?Send)]
+impl StripeAdapter for StripeHttpAdapter {
+    async fn post_form(&self, path: &str, params: &BTreeMap<String, String>) -> StripeResult<Value> {
+        self.post_form_with_idempotency(path, params, None).await
+    }
 
     async fn get(&self, path: &str) -> StripeResult<Value> {
         let url = format!("{STRIPE_API_BASE_URL}/{}", path.trim_start_matches('/'));
-        let req = HttpRequest::get(url)
+        let mut req = HttpRequest::get(url)
             .with_header("Authorization", format!("Bearer {}", self.secret_key));
+        if let Some(ref ver) = self.api_version {
+            req = req.with_header("Stripe-Version", ver);
+        }
         let resp = self
             .http
             .send(req)
@@ -213,5 +238,33 @@ mod tests {
         verify_stripe_webhook_signature(&header, payload, secret, ts + 10, 300).unwrap();
         assert!(verify_stripe_webhook_signature(&header, payload, secret, ts + 500, 300).is_err());
         assert!(verify_stripe_webhook_signature(&header, "tampered", secret, ts + 10, 300).is_err());
+    }
+
+    #[tokio::test]
+    async fn stripe_http_adapter_sends_version_and_idempotency_headers() {
+        use masamune_workers_functions::{HttpResponse, RuntimeHttpClient};
+        use serde_json::json;
+
+        let http = Rc::new(RuntimeHttpClient::new());
+        http.push_response(HttpResponse::ok_json(&json!({ "id": "cus_123" })));
+        let adapter = StripeHttpAdapter::new("sk_test_123", http.clone())
+            .with_api_version("2026-08-26.dahlia");
+        let mut params = BTreeMap::new();
+        params.insert("email".into(), "user@example.com".into());
+        let res = adapter
+            .post_form_with_idempotency("/customers", &params, Some("idem-1"))
+            .await
+            .unwrap();
+        assert_eq!(res["id"], json!("cus_123"));
+        let reqs = http.recorded_requests();
+        assert_eq!(reqs.len(), 1);
+        assert_eq!(
+            reqs[0].headers.get("Stripe-Version").map(String::as_str),
+            Some("2026-08-26.dahlia")
+        );
+        assert_eq!(
+            reqs[0].headers.get("Idempotency-Key").map(String::as_str),
+            Some("idem-1")
+        );
     }
 }

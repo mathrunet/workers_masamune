@@ -5,7 +5,7 @@ exclude = ["examples/*"]
 resolver = "2"
 
 [workspace.package]
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/mathrunet/workers_masamune"
@@ -13,32 +13,32 @@ homepage = "https://github.com/mathrunet/workers_masamune"
 authors = ["mathru (https://mathru.net)"]
 
 [workspace.dependencies]
-masamune-workers-model = { path = "packages/masamune-workers-model", version = "0.2.0" }
-masamune-workers-auth = { path = "packages/masamune-workers-auth", version = "0.2.0" }
-masamune-workers-functions = { path = "packages/masamune-workers-functions", version = "0.2.0" }
-masamune-workers-auth-firebase = { path = "packages/masamune-workers-auth-firebase", version = "0.2.0" }
-masamune-workers-storage = { path = "packages/masamune-workers-storage", version = "0.2.0" }
-masamune-workers-storage-r2 = { path = "packages/masamune-workers-storage-r2", version = "0.2.0" }
-masamune-workers-storage-firebase = { path = "packages/masamune-workers-storage-firebase", version = "0.2.0" }
-masamune-workers-mail = { path = "packages/masamune-workers-mail", version = "0.2.0" }
-masamune-workers-mail-routing = { path = "packages/masamune-workers-mail-routing", version = "0.2.0" }
-masamune-workers-short-link = { path = "packages/masamune-workers-short-link", version = "0.2.0" }
-masamune-workers-turso = { path = "packages/masamune-workers-turso", version = "0.2.0" }
-masamune-workers-tidb = { path = "packages/masamune-workers-tidb", version = "0.2.0" }
-masamune-workers-firestore = { path = "packages/masamune-workers-firestore", version = "0.2.0" }
-masamune-workers-notification = { path = "packages/masamune-workers-notification", version = "0.2.0" }
-masamune-workers-purchase = { path = "packages/masamune-workers-purchase", version = "0.2.0" }
-masamune-workers-purchase-stripe = { path = "packages/masamune-workers-purchase-stripe", version = "0.2.0" }
-masamune-workers-mail-sendgrid = { path = "packages/masamune-workers-mail-sendgrid", version = "0.2.0" }
-masamune-workers-geocoding = { path = "packages/masamune-workers-geocoding", version = "0.2.0" }
-masamune-workers-geocoding-google = { path = "packages/masamune-workers-geocoding-google", version = "0.2.0" }
-masamune-workers-media = { path = "packages/masamune-workers-media", version = "0.2.0" }
-masamune-workers-token-android = { path = "packages/masamune-workers-token-android", version = "0.2.0" }
-masamune-workers-token-google = { path = "packages/masamune-workers-token-google", version = "0.2.0" }
-masamune-workers-kv = { path = "packages/masamune-workers-kv", version = "0.2.0" }
-masamune-workers-d1 = { path = "packages/masamune-workers-d1", version = "0.2.0" }
-masamune-workers-do = { path = "packages/masamune-workers-do", version = "0.2.0" }
-masamune-workers-cli = { path = "packages/masamune-workers-cli", version = "0.2.0" }
+masamune-workers-model = { path = "packages/masamune-workers-model", version = "0.2.1" }
+masamune-workers-auth = { path = "packages/masamune-workers-auth", version = "0.2.1" }
+masamune-workers-functions = { path = "packages/masamune-workers-functions", version = "0.2.1" }
+masamune-workers-auth-firebase = { path = "packages/masamune-workers-auth-firebase", version = "0.2.1" }
+masamune-workers-storage = { path = "packages/masamune-workers-storage", version = "0.2.1" }
+masamune-workers-storage-r2 = { path = "packages/masamune-workers-storage-r2", version = "0.2.1" }
+masamune-workers-storage-firebase = { path = "packages/masamune-workers-storage-firebase", version = "0.2.1" }
+masamune-workers-mail = { path = "packages/masamune-workers-mail", version = "0.2.1" }
+masamune-workers-mail-routing = { path = "packages/masamune-workers-mail-routing", version = "0.2.1" }
+masamune-workers-short-link = { path = "packages/masamune-workers-short-link", version = "0.2.1" }
+masamune-workers-turso = { path = "packages/masamune-workers-turso", version = "0.2.1" }
+masamune-workers-tidb = { path = "packages/masamune-workers-tidb", version = "0.2.1" }
+masamune-workers-firestore = { path = "packages/masamune-workers-firestore", version = "0.2.1" }
+masamune-workers-notification = { path = "packages/masamune-workers-notification", version = "0.2.1" }
+masamune-workers-purchase = { path = "packages/masamune-workers-purchase", version = "0.2.1" }
+masamune-workers-purchase-stripe = { path = "packages/masamune-workers-purchase-stripe", version = "0.2.1" }
+masamune-workers-mail-sendgrid = { path = "packages/masamune-workers-mail-sendgrid", version = "0.2.1" }
+masamune-workers-geocoding = { path = "packages/masamune-workers-geocoding", version = "0.2.1" }
+masamune-workers-geocoding-google = { path = "packages/masamune-workers-geocoding-google", version = "0.2.1" }
+masamune-workers-media = { path = "packages/masamune-workers-media", version = "0.2.1" }
+masamune-workers-token-android = { path = "packages/masamune-workers-token-android", version = "0.2.1" }
+masamune-workers-token-google = { path = "packages/masamune-workers-token-google", version = "0.2.1" }
+masamune-workers-kv = { path = "packages/masamune-workers-kv", version = "0.2.1" }
+masamune-workers-d1 = { path = "packages/masamune-workers-d1", version = "0.2.1" }
+masamune-workers-do = { path = "packages/masamune-workers-do", version = "0.2.1" }
+masamune-workers-cli = { path = "packages/masamune-workers-cli", version = "0.2.1" }
 
 worker = { version = "0.9.0", default-features = false, features = ["http", "d1", "queue"] }
 worker-sys = { version = "0.9.0", features = ["d1", "queue"] }

@@ -126,19 +126,50 @@ impl TursoClient {
         sql: &str,
         args: &[HranaValue],
     ) -> TursoResult<TursoResultSet> {
-        let payload = json!({
-            "requests": [
-                {
-                    "type": "execute",
-                    "stmt": {
-                        "sql": sql,
-                        "args": args,
-                    }
-                },
-                { "type": "close" }
-            ]
-        });
+        let mut results = self.execute_pipeline(&[(sql, args)], false).await?;
+        results
+            .pop()
+            .ok_or_else(|| TursoError::Sql("Missing Hrana result entry".into()))
+    }
 
+    /// Execute one or more SQL statements in a single Hrana `/v2/pipeline` round-trip.
+    ///
+    /// When `atomic` is `true`, wraps the statements in `BEGIN CONCURRENT` / `COMMIT`
+    /// and returns one `TursoResultSet` per input statement.
+    pub async fn execute_pipeline(
+        &self,
+        statements: &[(&str, &[HranaValue])],
+        atomic: bool,
+    ) -> TursoResult<Vec<TursoResultSet>> {
+        if statements.is_empty() {
+            return Ok(Vec::new());
+        }
+
+        let mut requests = Vec::with_capacity(statements.len() + if atomic { 3 } else { 1 });
+        if atomic {
+            requests.push(json!({
+                "type": "execute",
+                "stmt": { "sql": "BEGIN CONCURRENT" }
+            }));
+        }
+        for (sql, args) in statements {
+            requests.push(json!({
+                "type": "execute",
+                "stmt": {
+                    "sql": sql,
+                    "args": args,
+                }
+            }));
+        }
+        if atomic {
+            requests.push(json!({
+                "type": "execute",
+                "stmt": { "sql": "COMMIT" }
+            }));
+        }
+        requests.push(json!({ "type": "close" }));
+
+        let payload = json!({ "requests": requests });
         let req = HttpRequest::post(self.config.http_pipeline_url(), Vec::new())
             .with_header("Authorization", format!("Bearer {}", self.config.auth_token))
             .with_json(&payload)
@@ -160,69 +191,95 @@ impl TursoClient {
         let body: Value = resp
             .json()
             .map_err(|e| TursoError::Http(format!("Invalid Hrana response: {e}")))?;
-        let first = body
+        let raw_results = body
             .get("results")
             .and_then(|v| v.as_array())
-            .and_then(|arr| arr.first())
-            .ok_or_else(|| TursoError::Sql("Missing Hrana result entry".into()))?;
+            .ok_or_else(|| TursoError::Sql("Missing Hrana results array".into()))?;
 
-        if first.get("type").and_then(|v| v.as_str()) == Some("error") {
-            let msg = first
-                .get("error")
-                .and_then(|e| e.get("message"))
-                .and_then(|m| m.as_str())
-                .unwrap_or("Unknown SQL error");
-            return Err(TursoError::Sql(msg.to_string()));
+        if atomic {
+            let expected = statements.len() + 2;
+            if raw_results.len() < expected {
+                return Err(TursoError::Sql(
+                    "Incomplete Hrana atomic pipeline response".into(),
+                ));
+            }
+            parse_hrana_result_entry(&raw_results[0])?;
+            let mut out = Vec::with_capacity(statements.len());
+            for i in 0..statements.len() {
+                out.push(parse_hrana_result_entry(&raw_results[i + 1])?);
+            }
+            parse_hrana_result_entry(&raw_results[statements.len() + 1])?;
+            Ok(out)
+        } else {
+            if raw_results.len() < statements.len() {
+                return Err(TursoError::Sql("Incomplete Hrana pipeline response".into()));
+            }
+            let mut out = Vec::with_capacity(statements.len());
+            for entry in raw_results.iter().take(statements.len()) {
+                out.push(parse_hrana_result_entry(entry)?);
+            }
+            Ok(out)
         }
+    }
+}
 
-        let exec_res = first
-            .get("response")
-            .and_then(|r| r.get("result"))
-            .ok_or_else(|| TursoError::Sql("Missing Hrana execute result".into()))?;
+fn parse_hrana_result_entry(entry: &Value) -> TursoResult<TursoResultSet> {
+    if entry.get("type").and_then(|v| v.as_str()) == Some("error") {
+        let msg = entry
+            .get("error")
+            .and_then(|e| e.get("message"))
+            .and_then(|m| m.as_str())
+            .unwrap_or("Unknown SQL error");
+        return Err(TursoError::Sql(msg.to_string()));
+    }
 
-        let columns: Vec<String> = exec_res
-            .get("cols")
-            .and_then(|v| v.as_array())
-            .map(|cols| {
-                cols.iter()
-                    .map(|c| {
-                        c.get("name")
-                            .and_then(|n| n.as_str())
-                            .unwrap_or("")
-                            .to_string()
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
+    let exec_res = entry
+        .get("response")
+        .and_then(|r| r.get("result"))
+        .ok_or_else(|| TursoError::Sql("Missing Hrana execute result".into()))?;
 
-        let mut rows = Vec::new();
-        if let Some(raw_rows) = exec_res.get("rows").and_then(|v| v.as_array()) {
-            for raw_row in raw_rows {
-                let mut map = DynamicMap::new();
-                if let Some(cells) = raw_row.as_array() {
-                    for (idx, cell) in cells.iter().enumerate() {
-                        if let Some(col_name) = columns.get(idx) {
-                            let val: HranaValue =
-                                serde_json::from_value(cell.clone()).unwrap_or(HranaValue::Null);
-                            map.insert(col_name.clone(), val.to_json());
-                        }
+    let columns: Vec<String> = exec_res
+        .get("cols")
+        .and_then(|v| v.as_array())
+        .map(|cols| {
+            cols.iter()
+                .map(|c| {
+                    c.get("name")
+                        .and_then(|n| n.as_str())
+                        .unwrap_or("")
+                        .to_string()
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let mut rows = Vec::new();
+    if let Some(raw_rows) = exec_res.get("rows").and_then(|v| v.as_array()) {
+        for raw_row in raw_rows {
+            let mut map = DynamicMap::new();
+            if let Some(cells) = raw_row.as_array() {
+                for (idx, cell) in cells.iter().enumerate() {
+                    if let Some(col_name) = columns.get(idx) {
+                        let val: HranaValue =
+                            serde_json::from_value(cell.clone()).unwrap_or(HranaValue::Null);
+                        map.insert(col_name.clone(), val.to_json());
                     }
                 }
-                rows.push(map);
             }
+            rows.push(map);
         }
-
-        let affected_row_count = exec_res
-            .get("affected_row_count")
-            .and_then(|v| v.as_u64())
-            .unwrap_or(0);
-
-        Ok(TursoResultSet {
-            columns,
-            rows,
-            affected_row_count,
-        })
     }
+
+    let affected_row_count = exec_res
+        .get("affected_row_count")
+        .and_then(|v| v.as_u64())
+        .unwrap_or(0);
+
+    Ok(TursoResultSet {
+        columns,
+        rows,
+        affected_row_count,
+    })
 }
 
 /// Sanitize and validate a SQL identifier.
@@ -518,5 +575,49 @@ mod tests {
             http.recorded_requests()[0].url,
             "https://demo-org.turso.io/v2/pipeline"
         );
+    }
+
+    #[tokio::test]
+    async fn hrana_client_executes_atomic_pipeline() {
+        let http = Rc::new(RuntimeHttpClient::new());
+        let ok_empty = json!({
+            "type": "ok",
+            "response": { "type": "execute", "result": { "cols": [], "rows": [], "affected_row_count": 0 } }
+        });
+        let ok_ins = json!({
+            "type": "ok",
+            "response": { "type": "execute", "result": { "cols": [], "rows": [], "affected_row_count": 1 } }
+        });
+        http.push_response(HttpResponse::ok_json(&json!({
+            "results": [ok_empty, ok_ins, ok_ins, ok_empty]
+        })));
+        let client = TursoClient::new(
+            TursoConnectionConfig {
+                url: "libsql://demo-org.turso.io".into(),
+                auth_token: "tok".into(),
+            },
+            http.clone(),
+        );
+        let a1 = [HranaValue::Text { value: "a".into() }];
+        let a2 = [HranaValue::Integer { value: "2".into() }];
+        let res = client
+            .execute_pipeline(
+                &[
+                    ("INSERT INTO t (x) VALUES (?)", &a1),
+                    ("UPDATE t SET n = ?", &a2),
+                ],
+                true,
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.len(), 2);
+        assert_eq!(res[0].affected_row_count, 1);
+        assert_eq!(res[1].affected_row_count, 1);
+        let sent: Value = serde_json::from_slice(&http.recorded_requests()[0].body).unwrap();
+        let reqs = sent["requests"].as_array().unwrap();
+        assert_eq!(reqs.len(), 5);
+        assert_eq!(reqs[0]["stmt"]["sql"], json!("BEGIN CONCURRENT"));
+        assert_eq!(reqs[3]["stmt"]["sql"], json!("COMMIT"));
+        assert_eq!(reqs[4]["type"], json!("close"));
     }
 }

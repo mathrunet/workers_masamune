@@ -462,7 +462,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "masamune-workers-auth"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "hex",
@@ -478,7 +478,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-auth-firebase"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-auth",
@@ -491,7 +491,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-cli"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "hex",
  "masamune-workers-tidb",
@@ -502,7 +502,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-d1"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-model",
@@ -514,7 +514,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-do"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "masamune-workers-model",
  "serde",
@@ -526,7 +526,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-firestore"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -538,7 +538,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-functions"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "base64",
@@ -558,7 +558,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-geocoding"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -570,7 +570,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-geocoding-google"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -581,7 +581,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-kv"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-model",
@@ -593,7 +593,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-mail"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -605,7 +605,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-mail-routing"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -619,7 +619,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-mail-sendgrid"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -630,7 +630,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-media"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -642,7 +642,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-model"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -653,7 +653,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-notification"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-auth",
@@ -667,7 +667,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-purchase"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-auth",
@@ -681,7 +681,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-purchase-stripe"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "hex",
@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-short-link"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -717,7 +717,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-storage"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "base64",
@@ -736,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-storage-firebase"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -748,7 +748,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-storage-r2"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-storage",
@@ -757,7 +757,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-tidb"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "base64",
@@ -771,7 +771,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-token-android"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -782,7 +782,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-token-google"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",
@@ -792,7 +792,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-turso"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-functions",

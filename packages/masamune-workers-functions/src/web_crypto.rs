@@ -172,6 +172,39 @@ pub mod wasm_crypto {
         Ok(ok.as_bool().unwrap_or(false))
     }
 
+    /// Verify an RS256 signature against a SubjectPublicKeyInfo (SPKI) DER public key.
+    pub async fn verify_rs256_spki(
+        spki_der: &[u8],
+        message: &[u8],
+        signature: &[u8],
+    ) -> FunctionsResult<bool> {
+        let subtle = subtle_crypto()?;
+        let algo = Object::new();
+        set_prop(&algo, "name", JsValue::from_str("RSASSA-PKCS1-v1_5"))?;
+        set_prop(&algo, "hash", JsValue::from_str("SHA-256"))?;
+
+        let usages = Array::of1(&JsValue::from_str("verify"));
+        let key_buf = Uint8Array::from(spki_der);
+        let promise = subtle
+            .import_key_with_object("spki", &key_buf.buffer(), &algo, false, &usages)
+            .map_err(|e| FunctionsError::Crypto(format!("importKey(spki) failed: {e:?}")))?;
+        let key: CryptoKey = JsFuture::from(promise)
+            .await
+            .map_err(|e| FunctionsError::Crypto(format!("importKey(spki) await failed: {e:?}")))?
+            .dyn_into()
+            .map_err(|_| FunctionsError::Crypto("imported SPKI key is not CryptoKey".into()))?;
+
+        let mut sig = signature.to_vec();
+        let mut msg = message.to_vec();
+        let verify_promise = subtle
+            .verify_with_str_and_u8_array_and_u8_array("RSASSA-PKCS1-v1_5", &key, &mut sig, &mut msg)
+            .map_err(|e| FunctionsError::Crypto(format!("verify(spki) failed: {e:?}")))?;
+        let ok = JsFuture::from(verify_promise)
+            .await
+            .map_err(|e| FunctionsError::Crypto(format!("verify(spki) await failed: {e:?}")))?;
+        Ok(ok.as_bool().unwrap_or(false))
+    }
+
     /// Sign `message` with ECDSA P-256 + SHA-256 (ES256, IEEE P1363 raw `r || s`).
     pub async fn sign_es256(pkcs8_der: &[u8], message: &[u8]) -> FunctionsResult<Vec<u8>> {
         let subtle = subtle_crypto()?;
