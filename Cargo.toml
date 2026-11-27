@@ -13,6 +13,7 @@ homepage = "https://github.com/mathrunet/workers_masamune"
 authors = ["mathru (https://mathru.net)"]
 
 [workspace.dependencies]
+masamune-workers-crypto = { path = "packages/masamune-workers-crypto", version = "0.2.1" }
 masamune-workers-model = { path = "packages/masamune-workers-model", version = "0.2.1" }
 masamune-workers-auth = { path = "packages/masamune-workers-auth", version = "0.2.1" }
 masamune-workers-functions = { path = "packages/masamune-workers-functions", version = "0.2.1" }

@@ -73,4 +73,10 @@ impl FunctionsError {
     }
 }
 
+impl From<masamune_workers_crypto::CryptoError> for FunctionsError {
+    fn from(err: masamune_workers_crypto::CryptoError) -> Self {
+        Self::Crypto(err.to_string())
+    }
+}
+
 pub type FunctionsResult<T> = Result<T, FunctionsError>;

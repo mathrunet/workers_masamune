@@ -14,16 +14,13 @@ include = ["Cargo.toml", "README.md", "src/**"]
 crate-type = ["rlib"]
 
 [dependencies]
+masamune-workers-crypto.workspace = true
 masamune-workers-model.workspace = true
 masamune-workers-functions.workspace = true
 masamune-workers-mail.workspace = true
 async-trait.workspace = true
-hex.workspace = true
-hmac.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-sha2.workspace = true
-subtle.workspace = true
 thiserror.workspace = true
 url.workspace = true
 

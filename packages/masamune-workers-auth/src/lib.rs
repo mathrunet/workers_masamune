@@ -5,11 +5,9 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use hmac::{Hmac, Mac};
+use masamune_workers_crypto::{hmac_sha256_hex, verify_hmac_sha256_hex};
 use masamune_workers_model::{DynamicMap, RulesAuthContext};
 use serde::{Deserialize, Serialize};
-use sha2::Sha256;
-use subtle::ConstantTimeEq;
 use thiserror::Error;
 
 /// Default environment variable storing the shared secret for internal requests.
@@ -147,8 +145,6 @@ impl AuthAdapter for RuntimeAuthAdapter {
     }
 }
 
-type HmacSha256 = Hmac<Sha256>;
-
 fn canonical_internal_message(
     timestamp: &str,
     method: &str,
@@ -178,10 +174,8 @@ pub fn sign_internal_request(
     }
     let ts = timestamp_seconds.to_string();
     let msg = canonical_internal_message(&ts, method, pathname, body);
-    let mut mac = HmacSha256::new_from_slice(secret.as_bytes())
+    let sig_hex = hmac_sha256_hex(secret.as_bytes(), msg.as_bytes())
         .map_err(|e| AuthError::Internal(e.to_string()))?;
-    mac.update(msg.as_bytes());
-    let sig_hex = hex::encode(mac.finalize().into_bytes());
 
     let mut headers = BTreeMap::new();
     headers.insert(MASAMUNE_INTERNAL_TIMESTAMP_HEADER.to_string(), ts);
@@ -213,21 +207,13 @@ pub fn verify_internal_request(
     if (request.now_epoch_seconds - timestamp).abs() > max_skew_seconds {
         return false;
     }
-    let Ok(provided_sig) = hex::decode(signature_hex) else {
-        return false;
-    };
     let msg = canonical_internal_message(
         timestamp_str,
         &request.method,
         &request.pathname,
         &request.body,
     );
-    let Ok(mut mac) = HmacSha256::new_from_slice(secret.as_bytes()) else {
-        return false;
-    };
-    mac.update(msg.as_bytes());
-    let expected = mac.finalize().into_bytes();
-    expected.len() == provided_sig.len() && bool::from(expected.as_slice().ct_eq(&provided_sig))
+    verify_hmac_sha256_hex(secret.as_bytes(), msg.as_bytes(), signature_hex)
 }
 
 /// Adapter that accepts only HMAC-SHA256 signed internal requests.

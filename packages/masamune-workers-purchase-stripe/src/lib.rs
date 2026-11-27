@@ -6,11 +6,9 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use hmac::{Hmac, Mac};
+use masamune_workers_crypto::{constant_time_eq, hmac_sha256_hex};
 use masamune_workers_functions::{HttpClient, HttpRequest};
 use serde_json::Value;
-use sha2::Sha256;
-use subtle::ConstantTimeEq;
 use thiserror::Error;
 
 pub const STRIPE_API_BASE_URL: &str = "https://api.stripe.com/v1";
@@ -26,8 +24,6 @@ pub enum StripeError {
 }
 
 pub type StripeResult<T> = Result<T, StripeError>;
-
-type HmacSha256 = Hmac<Sha256>;
 
 /// Verify a `Stripe-Signature` header (`t=...,v1=...`) in constant time.
 pub fn verify_stripe_webhook_signature(
@@ -63,14 +59,12 @@ pub fn verify_stripe_webhook_signature(
     }
 
     let signed_payload = format!("{ts}.{payload}");
-    let mut mac = HmacSha256::new_from_slice(webhook_secret.as_bytes())
+    let expected_hex = hmac_sha256_hex(webhook_secret.as_bytes(), signed_payload.as_bytes())
         .map_err(|e| StripeError::Signature(e.to_string()))?;
-    mac.update(signed_payload.as_bytes());
-    let expected_hex = hex::encode(mac.finalize().into_bytes());
 
-    let matched = v1_sigs.iter().any(|sig| {
-        sig.len() == expected_hex.len() && bool::from(sig.as_bytes().ct_eq(expected_hex.as_bytes()))
-    });
+    let matched = v1_sigs
+        .iter()
+        .any(|sig| constant_time_eq(sig.as_bytes(), expected_hex.as_bytes()));
     if matched {
         Ok(())
     } else {
@@ -230,9 +224,7 @@ mod tests {
         let secret = "whsec_test_123";
         let ts = 1_700_000_000i64;
         let payload = r#"{"id":"evt_1","type":"payment_intent.succeeded"}"#;
-        let mut mac = HmacSha256::new_from_slice(secret.as_bytes()).unwrap();
-        mac.update(format!("{ts}.{payload}").as_bytes());
-        let sig = hex::encode(mac.finalize().into_bytes());
+        let sig = hmac_sha256_hex(secret.as_bytes(), format!("{ts}.{payload}").as_bytes()).unwrap();
         let header = format!("t={ts},v1={sig}");
 
         verify_stripe_webhook_signature(&header, payload, secret, ts + 10, 300).unwrap();

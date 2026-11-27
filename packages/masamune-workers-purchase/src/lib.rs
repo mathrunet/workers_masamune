@@ -4,6 +4,11 @@
 use std::rc::Rc;
 
 use async_trait::async_trait;
+pub use masamune_workers_crypto::{
+    APPLE_ROOT_G3_PEM, AppStoreJwsVerifier, EcdsaSpkiVerifier, RuntimeEcdsaSpkiVerifier,
+};
+#[cfg(target_arch = "wasm32")]
+pub use masamune_workers_crypto::WebCryptoEcdsaSpkiVerifier;
 use masamune_workers_functions::{
     EnvProvider, FunctionsError, FunctionsResult, HttpError, RouteHandler, WorkerRequest,
     WorkerResponse, base64_url_decode,
@@ -69,7 +74,10 @@ pub struct PurchaseVerifyResult {
     pub auto_renewing: Option<bool>,
 }
 
-/// Decode the payload segment of an App Store JWS (`header.payload.signature`).
+/// Decode the payload segment of an App Store JWS (`header.payload.signature`) **without**
+/// verifying its signature or `x5c` certificate chain.
+///
+/// Prefer [`verify_app_store_jws`] for production verification.
 pub fn decode_jws_payload(jws: &str) -> PurchaseResult<Value> {
     let parts: Vec<&str> = jws.split('.').collect();
     if parts.len() != 3 {
@@ -79,6 +87,20 @@ pub fn decode_jws_payload(jws: &str) -> PurchaseResult<Value> {
         .map_err(|e| PurchaseError::Verification(format!("Invalid JWS payload: {e}")))?;
     serde_json::from_slice(&bytes)
         .map_err(|e| PurchaseError::Verification(format!("Invalid JWS JSON: {e}")))
+}
+
+/// Verify an App Store Server API / StoreKit 2 JWS (`x5c` certificate chain + Apple OIDs +
+/// `signedDate` + ES256 signature via WebCrypto on `wasm32`) and return its JSON payload.
+pub async fn verify_app_store_jws(
+    verifier: &AppStoreJwsVerifier,
+    jws: &str,
+    now_epoch_ms: i64,
+) -> PurchaseResult<Value> {
+    verifier
+        .verify(jws, now_epoch_ms)
+        .await
+        .map(Value::Object)
+        .map_err(|e| PurchaseError::Verification(e.to_string()))
 }
 
 /// Receipt verifier adapter trait (App Store / Google Play / Runtime mock).

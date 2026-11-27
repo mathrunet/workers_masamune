@@ -111,14 +111,11 @@ impl Rs256JwkVerifier for WebCryptoRs256JwkVerifier {
         signing_input: &[u8],
         signature: &[u8],
     ) -> Result<bool, String> {
-        masamune_workers_functions::wasm_crypto::verify_rs256_jwk(
-            &jwk.n,
-            &jwk.e,
-            signing_input,
-            signature,
-        )
-        .await
-        .map_err(|e| e.to_string())
+        use masamune_workers_crypto::{Rs256JwkCryptoVerifier, WebCryptoRs256JwkCryptoVerifier};
+        WebCryptoRs256JwkCryptoVerifier
+            .verify_rs256_jwk(&jwk.n, &jwk.e, signing_input, signature)
+            .await
+            .map_err(|e| e.to_string())
     }
 }
 

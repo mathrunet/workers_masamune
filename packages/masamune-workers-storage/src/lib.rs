@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex};
 use async_trait::async_trait;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
-use hmac::{Hmac, Mac};
+use masamune_workers_crypto::{hmac_sha256_hex, verify_hmac_sha256_hex};
 use masamune_workers_functions::{
     EnvProvider, FunctionsError, FunctionsResult, HttpError, RouteHandler, WorkerRequest,
     WorkerResponse, resolve_config,
@@ -19,8 +19,6 @@ use masamune_workers_model::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use sha2::Sha256;
-use subtle::ConstantTimeEq;
 use thiserror::Error;
 
 pub const DEFAULT_PUBLIC_BASE_URL_ENV: &str = "STORAGE_PUBLIC_BASE_URL";
@@ -141,8 +139,6 @@ pub fn normalize_storage_path(path: &str) -> StorageResult<String> {
     Ok(trimmed.to_string())
 }
 
-type HmacSha256 = Hmac<Sha256>;
-
 /// Compute hex HMAC-SHA256 signature for a limited download URL (`{path}:{expires}`).
 pub fn sign_download_path(path: &str, expires: i64, secret: &str) -> StorageResult<String> {
     if secret.is_empty() {
@@ -150,18 +146,20 @@ pub fn sign_download_path(path: &str, expires: i64, secret: &str) -> StorageResu
             "Download URL secret is empty.".into(),
         ));
     }
-    let mut mac = HmacSha256::new_from_slice(secret.as_bytes())
-        .map_err(|e| StorageError::Backend(e.to_string()))?;
-    mac.update(format!("{path}:{expires}").as_bytes());
-    Ok(hex::encode(mac.finalize().into_bytes()))
+    hmac_sha256_hex(secret.as_bytes(), format!("{path}:{expires}").as_bytes())
+        .map_err(|e| StorageError::Backend(e.to_string()))
 }
 
 /// Verify a limited download URL signature in constant time.
 pub fn verify_download_signature(path: &str, expires: i64, secret: &str, signature: &str) -> bool {
-    let Ok(expected) = sign_download_path(path, expires, secret) else {
+    if secret.is_empty() {
         return false;
-    };
-    expected.len() == signature.len() && bool::from(expected.as_bytes().ct_eq(signature.as_bytes()))
+    }
+    verify_hmac_sha256_hex(
+        secret.as_bytes(),
+        format!("{path}:{expires}").as_bytes(),
+        signature,
+    )
 }
 
 /// Options for `StorageHandler`.

@@ -493,22 +493,39 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-auth"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
+ "masamune-workers-crypto",
+ "masamune-workers-model",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "masamune-workers-crypto"
+version = "0.2.1"
+dependencies = [
+ "async-trait",
+ "base64",
+ "chrono",
  "hex",
  "hmac",
- "masamune-workers-model",
+ "js-sys",
  "serde",
  "serde_json",
  "sha2",
  "subtle",
  "thiserror",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]
 name = "masamune-workers-d1"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-model",
@@ -519,7 +536,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-do"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "masamune-workers-model",
  "serde",
@@ -530,12 +547,12 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-functions"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
- "base64",
  "js-sys",
  "masamune-workers-auth",
+ "masamune-workers-crypto",
  "masamune-workers-model",
  "serde",
  "serde_json",
@@ -543,13 +560,12 @@ dependencies = [
  "url",
  "wasm-bindgen",
  "wasm-bindgen-futures",
- "web-sys",
  "worker",
 ]
 
 [[package]]
 name = "masamune-workers-kv"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-model",
@@ -560,7 +576,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-model"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -570,7 +586,7 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-short-link"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -585,25 +601,22 @@ dependencies = [
 
 [[package]]
 name = "masamune-workers-storage"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "base64",
- "hex",
- "hmac",
  "masamune-workers-auth",
+ "masamune-workers-crypto",
  "masamune-workers-functions",
  "masamune-workers-model",
  "serde",
  "serde_json",
- "sha2",
- "subtle",
  "thiserror",
 ]
 
 [[package]]
 name = "masamune-workers-storage-r2"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "masamune-workers-storage",
