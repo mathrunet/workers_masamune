@@ -461,13 +461,44 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "masamune-cloudflare-auth"
+name = "masamune-rust-test-edge"
 version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "js-sys",
+ "masamune-workers-auth",
+ "masamune-workers-d1",
+ "masamune-workers-do",
+ "masamune-workers-functions",
+ "masamune-workers-kv",
+ "masamune-workers-model",
+ "masamune-workers-short-link",
+ "masamune-workers-storage",
+ "masamune-workers-storage-r2",
+ "serde",
+ "serde_json",
+ "worker",
+]
+
+[[package]]
+name = "masamune-rust-test-region"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
+ "serde_json",
+ "worker",
+]
+
+[[package]]
+name = "masamune-workers-auth"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "hex",
  "hmac",
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "sha2",
@@ -476,21 +507,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-d1"
-version = "0.1.0"
+name = "masamune-workers-d1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "worker",
 ]
 
 [[package]]
-name = "masamune-cloudflare-do"
-version = "0.1.0"
+name = "masamune-workers-do"
+version = "0.2.0"
 dependencies = [
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "uuid",
@@ -498,14 +529,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-functions"
-version = "0.1.0"
+name = "masamune-workers-functions"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64",
  "js-sys",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "thiserror",
@@ -517,19 +548,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-kv"
-version = "0.1.0"
+name = "masamune-workers-kv"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "worker",
 ]
 
 [[package]]
-name = "masamune-cloudflare-model"
-version = "0.1.0"
+name = "masamune-workers-model"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "serde",
@@ -538,12 +569,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-short-link"
-version = "0.1.0"
+name = "masamune-workers-short-link"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "chrono",
- "masamune-cloudflare-functions",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
  "thiserror",
@@ -553,16 +584,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-storage"
-version = "0.1.0"
+name = "masamune-workers-storage"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64",
  "hex",
  "hmac",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "sha2",
@@ -571,42 +602,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-storage-r2"
-version = "0.1.0"
+name = "masamune-workers-storage-r2"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-storage",
- "worker",
-]
-
-[[package]]
-name = "masamune-rust-test-edge"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "js-sys",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-d1",
- "masamune-cloudflare-do",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-kv",
- "masamune-cloudflare-model",
- "masamune-cloudflare-short-link",
- "masamune-cloudflare-storage",
- "masamune-cloudflare-storage-r2",
- "serde",
- "serde_json",
- "worker",
-]
-
-[[package]]
-name = "masamune-rust-test-region"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
- "serde_json",
+ "masamune-workers-storage",
  "worker",
 ]
 

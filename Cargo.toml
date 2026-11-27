@@ -1,44 +1,44 @@
-# cloudflare_masamune: Cloudflare Workers server crates for the Masamune framework.
+# workers_masamune: Cloudflare Workers server crates for the Masamune framework.
 [workspace]
 members = ["packages/*"]
 exclude = ["examples/*"]
 resolver = "2"
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/mathrunet/cloudflare_masamune"
-homepage = "https://github.com/mathrunet/cloudflare_masamune"
+repository = "https://github.com/mathrunet/workers_masamune"
+homepage = "https://github.com/mathrunet/workers_masamune"
 authors = ["mathru (https://mathru.net)"]
 
 [workspace.dependencies]
-masamune-cloudflare-model = { path = "packages/masamune-cloudflare-model", version = "0.1.0" }
-masamune-cloudflare-auth = { path = "packages/masamune-cloudflare-auth", version = "0.1.0" }
-masamune-cloudflare-functions = { path = "packages/masamune-cloudflare-functions", version = "0.1.0" }
-masamune-cloudflare-auth-firebase = { path = "packages/masamune-cloudflare-auth-firebase", version = "0.1.0" }
-masamune-cloudflare-storage = { path = "packages/masamune-cloudflare-storage", version = "0.1.0" }
-masamune-cloudflare-storage-r2 = { path = "packages/masamune-cloudflare-storage-r2", version = "0.1.0" }
-masamune-cloudflare-storage-firebase = { path = "packages/masamune-cloudflare-storage-firebase", version = "0.1.0" }
-masamune-cloudflare-mail = { path = "packages/masamune-cloudflare-mail", version = "0.1.0" }
-masamune-cloudflare-mail-routing = { path = "packages/masamune-cloudflare-mail-routing", version = "0.1.0" }
-masamune-cloudflare-short-link = { path = "packages/masamune-cloudflare-short-link", version = "0.1.0" }
-masamune-cloudflare-turso = { path = "packages/masamune-cloudflare-turso", version = "0.1.0" }
-masamune-cloudflare-tidb = { path = "packages/masamune-cloudflare-tidb", version = "0.1.0" }
-masamune-cloudflare-firestore = { path = "packages/masamune-cloudflare-firestore", version = "0.1.0" }
-masamune-cloudflare-notification = { path = "packages/masamune-cloudflare-notification", version = "0.1.0" }
-masamune-cloudflare-purchase = { path = "packages/masamune-cloudflare-purchase", version = "0.1.0" }
-masamune-cloudflare-purchase-stripe = { path = "packages/masamune-cloudflare-purchase-stripe", version = "0.1.0" }
-masamune-cloudflare-mail-sendgrid = { path = "packages/masamune-cloudflare-mail-sendgrid", version = "0.1.0" }
-masamune-cloudflare-geocoding = { path = "packages/masamune-cloudflare-geocoding", version = "0.1.0" }
-masamune-cloudflare-geocoding-google = { path = "packages/masamune-cloudflare-geocoding-google", version = "0.1.0" }
-masamune-cloudflare-media = { path = "packages/masamune-cloudflare-media", version = "0.1.0" }
-masamune-cloudflare-token-android = { path = "packages/masamune-cloudflare-token-android", version = "0.1.0" }
-masamune-cloudflare-token-google = { path = "packages/masamune-cloudflare-token-google", version = "0.1.0" }
-masamune-cloudflare-kv = { path = "packages/masamune-cloudflare-kv", version = "0.1.0" }
-masamune-cloudflare-d1 = { path = "packages/masamune-cloudflare-d1", version = "0.1.0" }
-masamune-cloudflare-do = { path = "packages/masamune-cloudflare-do", version = "0.1.0" }
-masamune-cloudflare-cli = { path = "packages/masamune-cloudflare-cli", version = "0.1.0" }
+masamune-workers-model = { path = "packages/masamune-workers-model", version = "0.2.0" }
+masamune-workers-auth = { path = "packages/masamune-workers-auth", version = "0.2.0" }
+masamune-workers-functions = { path = "packages/masamune-workers-functions", version = "0.2.0" }
+masamune-workers-auth-firebase = { path = "packages/masamune-workers-auth-firebase", version = "0.2.0" }
+masamune-workers-storage = { path = "packages/masamune-workers-storage", version = "0.2.0" }
+masamune-workers-storage-r2 = { path = "packages/masamune-workers-storage-r2", version = "0.2.0" }
+masamune-workers-storage-firebase = { path = "packages/masamune-workers-storage-firebase", version = "0.2.0" }
+masamune-workers-mail = { path = "packages/masamune-workers-mail", version = "0.2.0" }
+masamune-workers-mail-routing = { path = "packages/masamune-workers-mail-routing", version = "0.2.0" }
+masamune-workers-short-link = { path = "packages/masamune-workers-short-link", version = "0.2.0" }
+masamune-workers-turso = { path = "packages/masamune-workers-turso", version = "0.2.0" }
+masamune-workers-tidb = { path = "packages/masamune-workers-tidb", version = "0.2.0" }
+masamune-workers-firestore = { path = "packages/masamune-workers-firestore", version = "0.2.0" }
+masamune-workers-notification = { path = "packages/masamune-workers-notification", version = "0.2.0" }
+masamune-workers-purchase = { path = "packages/masamune-workers-purchase", version = "0.2.0" }
+masamune-workers-purchase-stripe = { path = "packages/masamune-workers-purchase-stripe", version = "0.2.0" }
+masamune-workers-mail-sendgrid = { path = "packages/masamune-workers-mail-sendgrid", version = "0.2.0" }
+masamune-workers-geocoding = { path = "packages/masamune-workers-geocoding", version = "0.2.0" }
+masamune-workers-geocoding-google = { path = "packages/masamune-workers-geocoding-google", version = "0.2.0" }
+masamune-workers-media = { path = "packages/masamune-workers-media", version = "0.2.0" }
+masamune-workers-token-android = { path = "packages/masamune-workers-token-android", version = "0.2.0" }
+masamune-workers-token-google = { path = "packages/masamune-workers-token-google", version = "0.2.0" }
+masamune-workers-kv = { path = "packages/masamune-workers-kv", version = "0.2.0" }
+masamune-workers-d1 = { path = "packages/masamune-workers-d1", version = "0.2.0" }
+masamune-workers-do = { path = "packages/masamune-workers-do", version = "0.2.0" }
+masamune-workers-cli = { path = "packages/masamune-workers-cli", version = "0.2.0" }
 
 worker = { version = "0.9.0", default-features = false, features = ["http", "d1", "queue"] }
 worker-sys = { version = "0.9.0", features = ["d1", "queue"] }

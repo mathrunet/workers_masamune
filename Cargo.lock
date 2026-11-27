@@ -461,13 +461,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "masamune-cloudflare-auth"
-version = "0.1.0"
+name = "masamune-workers-auth"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "hex",
  "hmac",
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "sha2",
@@ -477,35 +477,35 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-auth-firebase"
-version = "0.1.0"
+name = "masamune-workers-auth-firebase"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "masamune-cloudflare-cli"
-version = "0.1.0"
+name = "masamune-workers-cli"
+version = "0.2.0"
 dependencies = [
  "hex",
- "masamune-cloudflare-tidb",
+ "masamune-workers-tidb",
  "serde",
  "serde_json",
  "sha2",
 ]
 
 [[package]]
-name = "masamune-cloudflare-d1"
-version = "0.1.0"
+name = "masamune-workers-d1"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "tokio",
@@ -513,10 +513,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-do"
-version = "0.1.0"
+name = "masamune-workers-do"
+version = "0.2.0"
 dependencies = [
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "tokio",
@@ -525,26 +525,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-firestore"
-version = "0.1.0"
+name = "masamune-workers-firestore"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "masamune-cloudflare-functions"
-version = "0.1.0"
+name = "masamune-workers-functions"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64",
  "js-sys",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "thiserror",
@@ -557,11 +557,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-geocoding"
-version = "0.1.0"
+name = "masamune-workers-geocoding"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
  "thiserror",
@@ -569,22 +569,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-geocoding-google"
-version = "0.1.0"
+name = "masamune-workers-geocoding-google"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-geocoding",
+ "masamune-workers-functions",
+ "masamune-workers-geocoding",
  "serde_json",
  "url",
 ]
 
 [[package]]
-name = "masamune-cloudflare-kv"
-version = "0.1.0"
+name = "masamune-workers-kv"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-model",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "tokio",
@@ -592,11 +592,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-mail"
-version = "0.1.0"
+name = "masamune-workers-mail"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
  "thiserror",
@@ -604,12 +604,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-mail-routing"
-version = "0.1.0"
+name = "masamune-workers-mail-routing"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-mail",
+ "masamune-workers-functions",
+ "masamune-workers-mail",
  "serde",
  "serde_json",
  "tokio",
@@ -618,22 +618,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-mail-sendgrid"
-version = "0.1.0"
+name = "masamune-workers-mail-sendgrid"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-mail",
+ "masamune-workers-functions",
+ "masamune-workers-mail",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "masamune-cloudflare-media"
-version = "0.1.0"
+name = "masamune-workers-media"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
  "thiserror",
@@ -641,8 +641,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-model"
-version = "0.1.0"
+name = "masamune-workers-model"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "serde",
@@ -652,13 +652,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-notification"
-version = "0.1.0"
+name = "masamune-workers-notification"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "thiserror",
@@ -666,13 +666,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-purchase"
-version = "0.1.0"
+name = "masamune-workers-purchase"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "thiserror",
@@ -680,15 +680,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-purchase-stripe"
-version = "0.1.0"
+name = "masamune-workers-purchase-stripe"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "hex",
  "hmac",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-mail",
- "masamune-cloudflare-model",
+ "masamune-workers-functions",
+ "masamune-workers-mail",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "sha2",
@@ -699,13 +699,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-short-link"
-version = "0.1.0"
+name = "masamune-workers-short-link"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "chrono",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
  "thiserror",
@@ -716,16 +716,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-storage"
-version = "0.1.0"
+name = "masamune-workers-storage"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64",
  "hex",
  "hmac",
- "masamune-cloudflare-auth",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-auth",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "sha2",
@@ -735,34 +735,34 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-storage-firebase"
-version = "0.1.0"
+name = "masamune-workers-storage-firebase"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-storage",
+ "masamune-workers-functions",
+ "masamune-workers-storage",
  "serde_json",
  "tokio",
  "url",
 ]
 
 [[package]]
-name = "masamune-cloudflare-storage-r2"
-version = "0.1.0"
+name = "masamune-workers-storage-r2"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-storage",
+ "masamune-workers-storage",
  "worker",
 ]
 
 [[package]]
-name = "masamune-cloudflare-tidb"
-version = "0.1.0"
+name = "masamune-workers-tidb"
+version = "0.2.0"
 dependencies = [
  "async-trait",
  "base64",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "thiserror",
@@ -770,33 +770,33 @@ dependencies = [
 ]
 
 [[package]]
-name = "masamune-cloudflare-token-android"
-version = "0.1.0"
+name = "masamune-workers-token-android"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
  "url",
 ]
 
 [[package]]
-name = "masamune-cloudflare-token-google"
-version = "0.1.0"
+name = "masamune-workers-token-google"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
+ "masamune-workers-functions",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "masamune-cloudflare-turso"
-version = "0.1.0"
+name = "masamune-workers-turso"
+version = "0.2.0"
 dependencies = [
  "async-trait",
- "masamune-cloudflare-functions",
- "masamune-cloudflare-model",
+ "masamune-workers-functions",
+ "masamune-workers-model",
  "serde",
  "serde_json",
  "thiserror",

@@ -9,15 +9,15 @@ crate-type = ["cdylib"]
 
 [dependencies]
 worker = { version = "0.9.0", default-features = false, features = ["http", "d1", "queue"] }
-masamune-cloudflare-model = { path = "../../../packages/masamune-cloudflare-model" }
-masamune-cloudflare-auth = { path = "../../../packages/masamune-cloudflare-auth" }
-masamune-cloudflare-functions = { path = "../../../packages/masamune-cloudflare-functions" }
-masamune-cloudflare-storage = { path = "../../../packages/masamune-cloudflare-storage" }
-masamune-cloudflare-storage-r2 = { path = "../../../packages/masamune-cloudflare-storage-r2" }
-masamune-cloudflare-kv = { path = "../../../packages/masamune-cloudflare-kv" }
-masamune-cloudflare-d1 = { path = "../../../packages/masamune-cloudflare-d1" }
-masamune-cloudflare-do = { path = "../../../packages/masamune-cloudflare-do" }
-masamune-cloudflare-short-link = { path = "../../../packages/masamune-cloudflare-short-link" }
+masamune-workers-model = { path = "../../../packages/masamune-workers-model" }
+masamune-workers-auth = { path = "../../../packages/masamune-workers-auth" }
+masamune-workers-functions = { path = "../../../packages/masamune-workers-functions" }
+masamune-workers-storage = { path = "../../../packages/masamune-workers-storage" }
+masamune-workers-storage-r2 = { path = "../../../packages/masamune-workers-storage-r2" }
+masamune-workers-kv = { path = "../../../packages/masamune-workers-kv" }
+masamune-workers-d1 = { path = "../../../packages/masamune-workers-d1" }
+masamune-workers-do = { path = "../../../packages/masamune-workers-do" }
+masamune-workers-short-link = { path = "../../../packages/masamune-workers-short-link" }
 async-trait = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

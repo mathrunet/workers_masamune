@@ -12,7 +12,7 @@
 #       so the build tool always matches the libraries the worker is built with.
 #
 # Run it from the directory that holds Cargo.lock. This script is maintained in
-# cloudflare_masamune and copied into worker workspaces.
+# workers_masamune and copied into worker workspaces.
 set -euo pipefail
 
 FORK_SOURCE="git+https://github.com/mathrunet/workers-rs?branch=main#"

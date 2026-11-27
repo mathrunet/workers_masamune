@@ -1,8 +1,8 @@
 use std::rc::Rc;
 
 use async_trait::async_trait;
-use masamune_cloudflare_auth::{InternalAuthAdapter, MASAMUNE_INTERNAL_SECRET_ENV};
-use masamune_cloudflare_functions::{
+use masamune_workers_auth::{InternalAuthAdapter, MASAMUNE_INTERNAL_SECRET_ENV};
+use masamune_workers_functions::{
     EnvProvider, FunctionsResult, RouteHandler, ScheduleHandler, ScheduledEvent, WorkerApp,
     WorkerDeployType, WorkerRequest, WorkerResponse,
 };

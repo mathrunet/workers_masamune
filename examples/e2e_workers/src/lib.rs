@@ -1,19 +1,19 @@
 use std::rc::Rc;
 
 use async_trait::async_trait;
-use masamune_cloudflare_auth::NoneAuthAdapter;
-use masamune_cloudflare_d1::wasm_d1::open_d1_session;
-use masamune_cloudflare_do::{new_boot_id, run_do_transaction_sync};
-use masamune_cloudflare_functions::{
+use masamune_workers_auth::NoneAuthAdapter;
+use masamune_workers_d1::wasm_d1::open_d1_session;
+use masamune_workers_do::{new_boot_id, run_do_transaction_sync};
+use masamune_workers_functions::{
     EnvProvider, FunctionsError, FunctionsResult, HttpError, RouteHandler, WorkerApp,
     WorkerDeployType, WorkerRequest, WorkerResponse, wasm_crypto,
 };
-use masamune_cloudflare_kv::{KvDatabaseAdapter, WorkerKvStore};
-use masamune_cloudflare_model::{
+use masamune_workers_kv::{KvDatabaseAdapter, WorkerKvStore};
+use masamune_workers_model::{
     DatabaseAdapter, DatabaseSaveOptions, DynamicMap, RulesEngine,
 };
-use masamune_cloudflare_storage::{StorageHandler, StorageHandlerOptions};
-use masamune_cloudflare_storage_r2::R2StorageAdapter;
+use masamune_workers_storage::{StorageHandler, StorageHandlerOptions};
+use masamune_workers_storage_r2::R2StorageAdapter;
 use serde_json::{Value, json};
 use worker::*;
 

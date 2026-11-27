@@ -1,0 +1,25 @@
+[package]
+name = "masamune-workers-cli"
+description = "Host-native DDL migration, schema diff, and ledger CLI compatible with katana migrate for Masamune Cloudflare Workers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+include = ["Cargo.toml", "README.md", "src/**"]
+
+[lib]
+crate-type = ["rlib"]
+
+[[bin]]
+name = "masamune-workers-cli"
+path = "src/main.rs"
+
+[dependencies]
+masamune-workers-tidb.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
