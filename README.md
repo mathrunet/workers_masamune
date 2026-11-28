@@ -11,6 +11,7 @@ All crates use the [`mathrunet/workers-rs`](https://github.com/mathrunet/workers
 | `masamune-workers-model` | `ModelFieldValue` (`@type` serde), `DynamicMap`, `rules.json` evaluation engine, `DatabaseAdapter` + `RuntimeDatabaseAdapter` |
 | `masamune-workers-functions` | `WorkerApp` (`deploy()`), `x-masamune-worker` header, `HttpError`, `HttpClient` + `RuntimeHttpClient` + `WorkerHttpClient`, WebCrypto, Google OAuth2, `RegionSchedule` |
 | `masamune-workers-auth` | `AuthAdapter` trait, `AuthContext`, `RuntimeAuthAdapter`, `NoneAuthAdapter`, HMAC-SHA256 `InternalAuthAdapter` |
+| `masamune-workers-crypto` | WebCrypto (SubtleCrypto) delegation, HMAC-SHA256, X.509 DER parsing, App Store JWS verification |
 | `masamune-workers-auth-firebase` | Firebase ID Token RS256 JWKS verification (`FirebaseAuthAdapter`) and Identity Toolkit user deletion (`DeleteUserHandler`) |
 | `masamune-workers-turso` | Turso Hrana HTTP `/v2/pipeline` client, `TursoDatabaseAdapter`, `/turso_token` JWT issuance |
 | `masamune-workers-tidb` | TiDB Serverless HTTP SQL client, `SchemaManifest`, `BIGINT`/`DECIMAL` string preservation, `VECTOR(N)` decoding, `TidbDatabaseAdapter` |
