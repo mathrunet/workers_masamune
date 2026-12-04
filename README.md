@@ -1,5 +1,7 @@
 # workers_masamune
 
+<a href="https://github.com/sponsors/mathrunet"><img src="https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=ff69b4&link=https://github.com/sponsors/mathrunet" alt="GitHub Sponsor" /></a>
+
 Cloudflare Workers Rust crates for the Masamune framework (`packages/masamune-workers-*`).
 
 All crates use the [`mathrunet/workers-rs`](https://github.com/mathrunet/workers-rs) fork via `[patch.crates-io]`, verified by `scripts/workers-rs-fork.sh check`.
@@ -43,3 +45,9 @@ CARGO_TARGET_DIR=target cargo test --workspace
 CARGO_TARGET_DIR=target cargo check --workspace --exclude masamune-workers-cli --target wasm32-unknown-unknown
 ./scripts/workers-rs-fork.sh check
 ```
+
+## Sponsors
+
+Sponsors are always welcome. Thank you for your support!
+
+[https://github.com/sponsors/mathrunet](https://github.com/sponsors/mathrunet)
