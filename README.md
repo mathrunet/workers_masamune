@@ -48,6 +48,12 @@ CARGO_TARGET_DIR=target cargo check --workspace --exclude masamune-workers-cli -
 
 ## Sponsors
 
-Sponsors are always welcome. Thank you for your support!
+If this project helps you or your team, please consider supporting its ongoing development and maintenance on [GitHub Sponsors](https://github.com/sponsors/mathrunet).
 
-[https://github.com/sponsors/mathrunet](https://github.com/sponsors/mathrunet)
+<p>
+  <a href="https://github.com/sponsors/mathrunet">
+    <img src="https://img.shields.io/badge/Sponsor%20on%20GitHub-%E2%9D%A4-ff69b4?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" />
+  </a>
+</p>
+
+Corporate sponsors (Silver / Gold) receive logo placement across `whisker_masamune`, `workers_masamune`, `rereel`, and [my GitHub profile](https://github.com/mathrunet), priority issue triage, and optional monthly technical advisory.
