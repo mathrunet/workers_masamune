@@ -46,6 +46,10 @@ CARGO_TARGET_DIR=target cargo check --workspace --exclude masamune-workers-cli -
 ./scripts/workers-rs-fork.sh check
 ```
 
+### Continuous integration
+
+Pull requests run the lightweight checks in [`.samurai/ci/ci.yml`](.samurai/ci/ci.yml): the `workers-rs` fork check and the unit tests of `masamune-workers-crypto` and `masamune-workers-model`. Samurai CI manages the runs and prefers GitHub Actions runners (`github_actions: first` in [`.samurai/ci/_config.yml`](.samurai/ci/_config.yml)). Run the full commands above locally before opening a pull request.
+
 ## Sponsors
 
 If this project helps you or your team, please consider supporting its ongoing development and maintenance on [GitHub Sponsors](https://github.com/sponsors/mathrunet).
