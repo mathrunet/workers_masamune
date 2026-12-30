@@ -1,0 +1,23 @@
+# Checks run by Samurai CI (GitHub Actions compatible syntax).
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    name: fork revision and core tests
+    runs-on: samurai-linux
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # Shared workspace mounts cannot hold the many files of the workers-rs submodules.
+      - name: Keep the Cargo directories on the local disk
+        run: |
+          dir="$(mktemp -d /tmp/cargo.XXXXXX)"
+          echo "CARGO_HOME=$dir/home" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$dir/target" >> "$GITHUB_ENV"
+      - name: All workers-rs crates come from one fork revision
+        run: scripts/workers-rs-fork.sh check
+      - name: Test
+        run: cargo test --locked -p masamune-workers-crypto -p masamune-workers-model < /dev/null

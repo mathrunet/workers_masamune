@@ -1,0 +1,4 @@
+# Samurai CI settings. Only the version on the merge target branch is used.
+# Run the jobs on GitHub-hosted runners first (free for public repositories).
+# When GitHub is unavailable, Samurai AI falls back to its own runners.
+github_actions: first
