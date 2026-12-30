@@ -1,0 +1,60 @@
+# Samurai CI のジョブを GitHub Actions で動かすランナー（samurai_ai の docs/ci.md「GitHub Actions で動かす」）。
+# 対象リポジトリの既定ブランチの .github/workflows/samurai-ci-runner.yml に置く。起動・中止・結果の判定は Samurai AI が行う。
+# ファイル名・run-name・ジョブの name は Samurai AI が見分けるのに使うため、変えない。
+name: Samurai CI Runner
+run-name: Samurai CI ${{ inputs.project }}/${{ inputs.run }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Samurai AI のプロジェクト ID
+        required: true
+        type: string
+      run:
+        description: 起動ごとの ID
+        required: true
+        type: string
+      timeout:
+        description: 制限時間（分）
+        required: true
+        type: string
+
+# GITHUB_TOKEN には何も許可しない。id-token は、実行する内容を受け取るときの認証だけに使う
+permissions:
+  id-token: write
+
+jobs:
+  run:
+    name: Samurai CI Runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Samurai CI
+        shell: bash
+        timeout-minutes: ${{ fromJSON(inputs.timeout) }}
+        env:
+          SAMURAI_API: https://ai.mathru.net
+          SAMURAI_PROJECT: ${{ inputs.project }}
+          SAMURAI_RUN: ${{ inputs.run }}
+        run: |
+          set -euo pipefail
+          # 終了コード 75 は「環境の都合」。Samurai AI が別の実行先でやり直す
+          infra() { echo "Samurai CI: $*" >&2; exit 75; }
+          dir="$(mktemp -d)"
+          # トークンはコマンドの引数に出さず、標準入力で渡す
+          oidc="$(printf 'header = "Authorization: Bearer %s"\n' "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            | curl -fsS --retry 3 --max-time 60 -K - "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$SAMURAI_API" | jq -er .value)" || infra "OIDC トークンを受け取れません"
+          echo "::add-mask::$oidc"
+          jq -n --arg project "$SAMURAI_PROJECT" --arg run "$SAMURAI_RUN" '{project: $project, run: $run}' > "$dir/request.json"
+          # 1 回しか受け取れないため、やり直さない
+          (umask 077; printf 'header = "Authorization: Bearer %s"\n' "$oidc" \
+            | curl -fsS --max-time 60 -K - -H 'Content-Type: application/json' --data "@$dir/request.json" -o "$dir/response.json" "$SAMURAI_API/api/v1/agent/ci/github-context") || infra "実行する内容を受け取れません"
+          echo "::add-mask::$(jq -er .context.token "$dir/response.json")"
+          (umask 077; jq -e .context "$dir/response.json" > "$dir/context.json"; jq -er .script "$dir/response.json" > "$dir/run.sh") || infra "実行する内容を読めません"
+          rm -f "$dir/response.json" "$dir/request.json"
+          # CI の出力を、GitHub のワークフローコマンドとして解釈させない
+          echo "::stop-commands::$(cat /proc/sys/kernel/random/uuid)"
+          unset oidc ACTIONS_ID_TOKEN_REQUEST_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL SAMURAI_API SAMURAI_PROJECT SAMURAI_RUN
+          export SAMURAI_CI_CONTEXT_FILE="$dir/context.json"
+          exec bash "$dir/run.sh" < /dev/null
